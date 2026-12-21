@@ -1,0 +1,35 @@
+param_key,rows,as_string,as_int,as_double,description,staging_decision
+ga_session_number,4295584,0,4295584,0,Nth session for this user; 1 = first visit,Keep
+page_location,4295584,4295584,0,0,Full page URL,Keep
+ga_session_id,4295584,0,4295584,0,Session start time (seconds); unique only with user_pseudo_id,Keep - session key
+page_title,4276104,4274636,0,0,Page title; about 1.5k nulls,Keep
+engaged_session_event,4116237,0,4116237,0,1 on events inside engaged sessions,Keep
+session_engaged,3996312,3682921,313391,0,Engaged-session flag; stored as string on most rows and int on others,Keep - COALESCE and cast
+debug_mode,3682991,0,3682991,0,Debug flag; present on 86% of events,Verify - do not filter blindly
+page_referrer,3206512,1127778,0,0,Referring URL; key present on 3.2M rows but value only on 1.1M,Keep - treat missing as direct
+all_data,2828174,0,0,0,"No value in string, int or double; may sit in float_value or be null",Verify - likely drop
+clean_event,2828040,2828040,0,0,Unknown custom param,Verify values - likely drop
+engagement_time_msec,2431818,0,2431818,0,Engaged time in ms for the event,Keep
+medium,1439214,1439214,0,0,Event-level campaign medium (session attribution),Keep - session source
+campaign,1439167,1439167,0,0,Event-level campaign name,Keep - session source
+source,1428080,1428080,0,0,Event-level traffic source,Keep - session source
+percent_scrolled,493072,0,493072,0,Scroll depth percent,Keep
+term,338704,338704,0,0,Campaign keyword (utm_term),Keep
+entrances,332179,0,332179,0,1 on first page view of a session; should roughly equal session count,Keep - use to cross-check sessions
+gclid,118481,0,0,0,Google Ads click ID; no value in counted columns,Verify - use presence as flag
+gclsrc,116846,0,0,0,Google Ads click source,Verify
+currency,39313,39313,0,0,Currency code,Keep
+search_term,26172,26172,0,0,Site search term,Keep
+unique_search_term,20967,0,20967,0,1 on first use of a search term in a session,Keep
+dclid,15701,0,0,0,Display and Video 360 click ID,Verify
+tax,5242,0,455,4787,Order tax; mixed int and double,"Keep - COALESCE(double, CAST(int))"
+value,5242,0,1832,3410,Order value; mixed int and double,"Keep - COALESCE(double, CAST(int))"
+payment_type,5242,5242,0,0,Payment method,Keep
+transaction_id,5242,4786,456,0,Order ID; 456 are stored as integers,"Keep - COALESCE(string, CAST(int AS STRING))"
+shipping_tier,4159,4159,0,0,Shipping option chosen,Keep
+coupon,3075,3075,0,0,Coupon used,Keep
+promotion_name,2270,2270,0,0,Promotion name,Keep
+outbound,1446,1446,0,0,Outbound click flag,Low priority
+link_domain,1446,1446,0,0,Outbound link domain,Low priority
+link_url,1446,1446,0,0,Outbound link URL,Low priority
+link_classes,6,6,0,0,CSS classes of clicked link,Drop - 6 rows
